@@ -1,142 +1,397 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#15121d">
-<title>Mayer Doa Care Service Ltd</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayer Doa Care Bitan</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#15121d;--panel:#211c2b;--panel2:#2b2437;--ink:#fff8ef;--muted:#c9bdd0;--pink:#ff7b9c;--yellow:#ffd166;--mint:#9be7c4;--line:#4b3e59;--shadow:0 18px 50px #0006}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#3a2545 0,transparent 32%),radial-gradient(circle at 90% 80%,#233b3a 0,transparent 28%),var(--bg);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
-button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(100% - 32px,900px);margin:auto;padding:34px 0 60px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brandmark{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:900}.pill{border:1px solid var(--line);padding:7px 12px;border-radius:999px;color:var(--muted);font-size:.78rem}
-h1{font-size:clamp(2.4rem,8vw,5.3rem);line-height:.98;letter-spacing:-.055em;margin:10px 0 14px;max-width:800px}h2{font-size:clamp(1.7rem,5vw,2.8rem);margin:0 0 8px;letter-spacing:-.04em}.sub{color:var(--muted);line-height:1.6;max-width:650px}.banknote{margin:28px 0 30px;min-height:150px;border:1px solid #9c8550;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(110deg,#b5b28a,#d7cda0 48%,#8eaa83);color:#25352b;box-shadow:var(--shadow);display:grid;place-items:center;text-align:center;padding:20px}.banknote img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;opacity:.55;filter:saturate(.8)}.banknote:after{content:"";position:absolute;inset:8px;border:1px dashed #344b39;border-radius:13px}.banknote .clause{position:relative;z-index:1;font-family:serif;font-weight:900;font-size:clamp(1.2rem,4vw,2.2rem);text-shadow:0 1px #eee8}.banknote small{display:block;font:700 .7rem system-ui;letter-spacing:.14em;margin-top:8px}
-.navgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.navbtn,.action,.catbtn,.weapon{border:1px solid var(--line);border-radius:17px;background:var(--panel);color:var(--ink);padding:18px 16px;text-align:left;box-shadow:0 8px 24px #0002;transition:.2s transform,.2s border-color,.2s background}.navbtn:hover,.action:hover,.catbtn:hover,.weapon:hover{transform:translateY(-3px);border-color:var(--pink);background:var(--panel2)}.game-icon{width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:15px;border:2px solid var(--yellow);box-shadow:0 5px 15px #0005}.navbtn strong{display:block;font-size:1.06rem;line-height:1.3}.navbtn span{display:block;color:var(--muted);font-size:.78rem;margin-top:12px}.emoji{font-size:1.5rem;display:block;margin-bottom:14px}.view{display:none;animation:rise .28s ease}.view.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.back{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:9px 15px;margin-bottom:22px}.back:hover{color:var(--ink);border-color:var(--pink)}.sectionhead{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}.eyebrow{color:var(--yellow);font-size:.75rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
-.catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.catbtn{text-align:center;padding:14px}.catbtn.selected,.weapon.selected{border-color:var(--yellow);background:#453448;box-shadow:0 0 0 2px #ffd16625}.gifstage{margin-top:18px;background:#100e16;border:1px solid var(--line);border-radius:20px;min-height:280px;display:grid;place-items:center;overflow:hidden;padding:12px;position:relative}.gifstage img{max-width:100%;max-height:420px;object-fit:contain;border-radius:12px}.gifembed{width:100%;height:100%;min-height:300px;display:flex;flex-direction:column;gap:8px}.gifembed iframe{width:100%;height:340px;border:0;border-radius:12px;background:#211c2b}.gifembedfallback{font-size:.8rem;color:var(--muted);text-align:center}.gifembedfallback a{color:var(--mint)}.gifplaceholder{color:var(--muted);text-align:center;padding:35px}.gifplaceholder b{display:block;color:var(--pink);font-size:1.3rem;margin-bottom:8px}.rowactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.action{padding:12px 16px;text-align:center;font-weight:800}.action.primary{background:var(--pink);color:#271522;border-color:var(--pink)}.action.secondary{background:var(--mint);color:#10251e;border-color:var(--mint)}.hint{color:var(--muted);font-size:.86rem;line-height:1.5;margin-top:12px}
-.menu-section{margin:24px 0}.menu-section h3{font-size:1rem;color:var(--yellow);margin:0 0 12px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.choice{position:relative}.choice input{position:absolute;opacity:0;pointer-events:none}.choice label{display:flex;align-items:center;gap:10px;min-height:58px;padding:13px;border-radius:14px;background:var(--panel);border:1px solid var(--line);cursor:pointer;color:var(--ink);font-weight:700}.choice label span{font-size:1.25rem}.choice input:checked+label{border-color:var(--mint);background:#263b37;box-shadow:0 0 0 2px #9be7c425}.choice input:focus-visible+label{outline:3px solid var(--yellow);outline-offset:2px}textarea{width:100%;min-height:90px;resize:vertical;background:#17131f;border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);outline:none}textarea:focus{border-color:var(--mint)}.summary{white-space:pre-wrap;background:#17131f;border:1px dashed var(--line);border-radius:14px;padding:14px;color:var(--muted);margin-top:14px;display:none}
-.gamebox{background:linear-gradient(145deg,#211b2c,#17141f);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}.gamebar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.score{font-weight:900;color:var(--yellow)}.miss{color:var(--pink);font-weight:800}.weapons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.weapon{padding:9px 13px;border-radius:999px;font-weight:800}.arena{height:360px;max-height:60vh;min-height:270px;position:relative;overflow:hidden;border-radius:16px;background:repeating-linear-gradient(135deg,#292337 0 18px,#241e31 18px 36px);border:1px solid #51445f;touch-action:manipulation}.arena:before{content:"MOTI MIYA MULTIPLICATION LAB";position:absolute;left:12px;top:10px;color:#ffffff35;font-size:.65rem;letter-spacing:.15em;font-weight:900;pointer-events:none}.target{position:absolute;width:74px;height:74px;border:3px solid var(--yellow);border-radius:50%;padding:0;background:#fff;object-fit:cover;box-shadow:0 7px 18px #0008;transition:left .52s ease,top .52s ease,transform .12s;user-select:none}.target:active{transform:scale(.85)}.float{position:absolute;display:flex;align-items:center;gap:7px;color:var(--yellow);font-weight:1000;font-size:1.25rem;pointer-events:none;text-shadow:0 2px 5px #000;animation:floatup .7s ease-out forwards}.hitemoji{font-size:2rem;filter:drop-shadow(0 2px 3px #000)}@keyframes floatup{to{opacity:0;transform:translateY(-45px) scale(1.3)}}.gameover{position:absolute;inset:0;background:#100d16eF;display:none;place-items:center;text-align:center;padding:20px;z-index:5}.gameover.show{display:grid}.gameover h3{font-size:2rem;margin:0 0 8px}.gameover p{color:var(--muted)}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--mint);color:#14241e;padding:11px 17px;border-radius:999px;font-weight:900;box-shadow:var(--shadow);transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}footer{margin-top:42px;color:#94899d;font-size:.75rem;text-align:center}
-@media(max-width:650px){.navgrid{grid-template-columns:1fr}.navbtn{display:flex;align-items:center;gap:14px;padding:15px}.navbtn .emoji{margin:0}.game-icon{width:54px;height:54px;flex-basis:54px}.navbtn span{margin:4px 0 0}.choices{grid-template-columns:repeat(2,1fr)}.catgrid{grid-template-columns:repeat(2,1fr)}.banknote{min-height:130px}.sectionhead{display:block}.sectionhead .pill{display:inline-block;margin-top:10px}.arena{height:330px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+:root{--ink:#831843;--em:#f472b6;--mint:#fce7f3;--bg:#fff1f7;--line:3px solid var(--ink)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,'Hind Siliguri',sans-serif;background:var(--bg);color:var(--ink);padding:20px 14px 90px;line-height:1.5}
+main{max-width:860px;margin:auto}
+h1{font-size:clamp(1.8rem,6vw,3rem);font-weight:900;text-align:center;line-height:1.15;margin:12px 0 22px}
+h2{font-size:1.6rem;font-weight:900;margin:18px 0 14px}
+h3{margin:0 0 12px}
+[lang=bn]{font-family:'Hind Siliguri',sans-serif}
+.view{display:none}.view.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.card,button,.btn,.note,textarea{border:var(--line);border-radius:18px;background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.card{padding:18px;margin-bottom:22px}
+button,.btn{font:700 1rem Inter,'Hind Siliguri',sans-serif;color:var(--ink);padding:11px 18px;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);background:var(--mint)}
+button:active,.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+button:disabled{opacity:.5;pointer-events:none}
+:focus-visible{outline:3px dashed var(--em);outline-offset:4px}
+button.primary,button.sel{background:var(--em)}
+.note{background:var(--mint);padding:8px;margin-bottom:28px;text-align:center}
+.note img{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:10px}
+.fallback{border:2px dashed var(--ink);border-radius:12px;padding:28px 12px;background:repeating-radial-gradient(circle at 50% 50%,#fce7f3 0 6px,#fdf2f8 6px 12px)}
+.note p{font:700 clamp(1.1rem,4vw,1.6rem) 'Hind Siliguri',sans-serif;padding:10px}
+.nav{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.nav button{padding:28px 16px;font-size:1.15rem}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.stage{min-height:280px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center}
+.stage img{max-width:100%;max-height:340px;border-radius:12px;border:var(--line)}
+textarea{width:100%;min-height:90px;padding:12px;font:500 1rem Inter,'Hind Siliguri',sans-serif;color:var(--ink);margin-bottom:18px}
+#hud{display:flex;justify-content:space-between;font-weight:900;margin:16px 0 10px}
+#arena{position:relative;height:min(62vh,480px);min-height:320px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;background:#fff radial-gradient(#fbcfe8 2px,transparent 2px) 0 0/22px 22px}
+.face{position:absolute;left:0;top:0;width:72px;height:72px;border-radius:50%;border:var(--line);object-fit:cover;background:var(--mint);-webkit-user-drag:none}
+.pop{position:absolute;pointer-events:none;font:700 1.3rem 'Hind Siliguri',sans-serif;white-space:nowrap;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:2px 10px;z-index:2;animation:pop .8s forwards}
+@keyframes pop{to{transform:translateY(-55px);opacity:0}}
+#over{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fff1f7ee;text-align:center;cursor:default}
+#over[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);visibility:hidden;background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;transition:.25s;z-index:9;width:max-content;max-width:90vw}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+.cat{position:fixed;bottom:6px;left:0;font-size:46px;pointer-events:none;z-index:8}
+@media(prefers-reduced-motion:reduce){.cat{display:none}.view.on{animation:none}button,#toast{transition:none}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="topline"><div class="brandmark">A subsidiary of emotional damage</div><div class="pill">Since whenever you needed us</div></div>
-  <section id="home" class="view active">
-    <div class="eyebrow">Unofficially official support desk</div>
-    <h1>Mayer Doa<br>Care Service Ltd</h1>
-    <p class="sub">মন খারাপ, ক্ষুধা, কিংবা মোটিভেশনাল বিপর্যয়—সব কিছুর জন্য আছে আমাদের অত্যন্ত বৈজ্ঞানিক, সামান্য নাটকীয় সেবা। Terms and conditions: নিজের দায়িত্বে হাসবেন।</p>
-    <div class="banknote" aria-label="Bangladeshi banknote inspired banner">
-      <img src="banknote.jpg" alt="" onerror="this.remove()">
-      <div class="clause">চাহিবা মাত্র ইহার বাহককে দিতে বাধ্য থাকিবে<small>THE VERY SERIOUS FINANCIAL DEPARTMENT</small></div>
-    </div>
-    <div class="navgrid">
-      <button class="navbtn" data-view="mood"><span class="emoji">🧸</span><div><strong>Tor ki mon bhalo na?</strong><span>Mood GIF Station · জরুরি সান্ত্বনা</span></div></button>
-      <button class="navbtn" data-view="order"><span class="emoji">🍟</span><div><strong>Ki lagbe tor?</strong><span>Cravings & Activities · অর্ডার দে</span></div></button>
-      <button class="navbtn game-nav" data-view="game"><img class="game-icon" src="game-icon.png" alt="Moti Miya game icon"><div><strong>Do you need Moti Miya?</strong><span>Multiplying Face Mini-Game · সাবধানে খেলো</span></div></button>
-    </div>
-  </section>
+<main>
+<section class="view on" id="home">
+  <h1>Mayer Doa Care Bitan</h1>
+  <div class="note">
+    <img id="bank" alt="Banknote banner" hidden>
+    <div class="fallback" id="bankFallback"><b>Mayer Doa Care Bitan</b></div>
+    <p lang="bn">চাহিবা মাত্র ইহার বাহককে দিতে বাধ্য থাকিবে</p>
+  </div>
+  <nav class="nav">
+    <button data-go="mood">Tor ki mon bhalo na?</button>
+    <button data-go="order">Ki lagbe tor?</button>
+    <button data-go="game">Do you need Siam Miya?</button>
+  </nav>
+</section>
 
-  <section id="mood" class="view">
-    <button class="back" data-view="home">← Back</button>
-    <div class="sectionhead"><div><div class="eyebrow">Department of emotional maintenance</div><h2>Tor ki mon bhalo na?</h2><p class="sub">একটা ক্যাটাগরি বেছে নাও। একই GIF পরপর দেখানো হবে না—আমাদেরও কিছু নীতিমালা আছে।</p></div><div class="pill">Mood GIF Station</div></div>
-    <div class="catgrid" id="categories"></div>
-    <div class="gifstage" id="gifStage"><div class="gifplaceholder"><b>GIF station is standing by.</b>উপর থেকে একটা ক্যাটাগরি বেছে নাও।</div></div>
-    <div class="rowactions"><button class="action primary" id="nextGif" disabled>Another one</button><button class="action secondary" id="copyGif" disabled>Copy GIF Link</button></div>
-    <p class="hint">GIF লোড হতে ইন্টারনেট লাগতে পারে। কোনো GIF না খুললে “Another one” চাপো।</p>
-  </section>
+<section class="view" id="mood">
+  <button data-go="home">Back</button>
+  <h2>Tor ki mon bhalo na?</h2>
+  <div class="row" id="moods"></div>
+  <div class="card stage" id="stage" style="margin-top:22px" aria-live="polite">Pick a mood to see a GIF.</div>
+  <div class="row">
+    <button id="another" class="primary" disabled>Get another GIF</button>
+    <button id="copyGif" disabled>Copy GIF Link</button>
+  </div>
+  <p style="margin-top:14px;font-size:.8rem">Powered by GIPHY</p>
+</section>
 
-  <section id="order" class="view">
-    <button class="back" data-view="home">← Back</button>
-    <div class="sectionhead"><div><div class="eyebrow">The highly demanding customer desk</div><h2>Ki lagbe tor?</h2><p class="sub">যা যা দরকার সব সিলেক্ট করো। একাধিক আইটেম নেওয়া যাবে, বাজেটের দায়িত্ব তোমার।</p></div><div class="pill">Order Menu</div></div>
-    <div class="menu-section"><h3>Food Cravings</h3><div class="choices" id="foodChoices"></div></div>
-    <div class="menu-section"><h3>Activities</h3><div class="choices" id="activityChoices"></div></div>
-    <div class="menu-section"><h3>Special instructions (optional)</h3><textarea id="orderNote" placeholder="যেমন: ঝাল কম, কথা কম, বিচার একদম না..."></textarea></div>
-    <div class="rowactions"><button class="action primary" id="copyOrder">Copy Order Text</button><button class="action" id="clearOrder">Clear selection</button></div>
-    <div class="summary" id="orderPreview"></div>
-  </section>
+<section class="view" id="order">
+  <button data-go="home">Back</button>
+  <h2>Ki lagbe tor?</h2>
+  <div class="card"><h3>Food Cravings</h3><div class="row" id="food"></div></div>
+  <div class="card"><h3>Activities</h3><div class="row" id="acts"></div></div>
+  <label for="extra"><b>Note (optional)</b></label>
+  <textarea id="extra" placeholder="Extra jhal, ektu taratari..."></textarea>
+  <button id="copyOrder" class="primary">Copy Order Text</button>
+</section>
 
-  <section id="game" class="view">
-    <button class="back" data-view="home">← Back</button>
-    <div class="sectionhead"><div><div class="eyebrow">Certified stress management simulator</div><h2>Do you need Moti Miya?</h2><p class="sub">অস্ত্র বেছে নিয়ে দৌড়ানো মুখে ট্যাপ করো। প্রতিটা হিটে আরেকটা Moti Miya তৈরি হবে। দুইবার মিস করলে খেলা শেষ।</p></div><div class="pill">No real Motis were harmed</div></div>
-    <div class="gamebox">
-      <div class="gamebar"><div class="score">Score: <span id="score">0</span></div><div class="miss">Misses: <span id="misses">0</span> / 2</div></div>
-      <div class="weapons" id="weapons"></div>
-      <div class="arena" id="arena" aria-label="Game arena">
-        <div class="gameover" id="gameover"><div><h3>Game Over!</h3><p id="finalScore">Final score: 0</p><button class="action primary" id="restart">Restart</button></div></div>
-      </div>
-      <div class="rowactions"><button class="action secondary" id="startGame">Start Game</button><span class="hint">Selected weapon: <b id="weaponName">Lathi</b></span></div>
-    </div>
-  </section>
-  <footer>© Mayer Doa Care Service Ltd · Customer complaints accepted only in dramatic voice.</footer>
+<section class="view" id="game">
+  <button data-go="home">Back</button>
+  <h2>Siam Miya</h2>
+  <div class="row" id="weapons"></div>
+  <div id="hud"><span>Score: <span id="score">0</span></span><span>Misses: <span id="misses">0</span>/2</span></div>
+  <div class="card" id="arena">
+    <div id="over"><h3 id="overText">Pick a weapon, then hit Siam Miya. Two misses and it is over.</h3><button id="start" class="primary">Start game</button></div>
+  </div>
+</section>
 </main>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="toast" role="status"></div>
+
 <script>
-const $=s=>document.querySelector(s);
-const toast=(msg)=>{const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),1900)};
-function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));if(id!=='game')stopGame();window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-async function copyText(text){try{await navigator.clipboard.writeText(text);toast('Copied. Clipboard secured.')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied. Clipboard secured.')}catch(_){toast('Clipboard unavailable in this browser.')}ta.remove()}}
-const gifSets={
- Hug:['cute warm hug reaction','big bear hug cartoon reaction','sending you a hug funny','comforting hug reaction'],
- Care:['take care drink water reaction','blanket comfort reaction gif','you got this supportive reaction','food care package reaction'],
- Thappor:['cartoon slap reaction gif','dramatic cheek slap comedy gif','anime slap reaction funny','slap sound reaction meme'],
- Latthi:['cartoon kick reaction gif','funny flying kick reaction','dramatic kick meme gif','kung fu kick comedy reaction'],
- Cry:['dramatic ugly crying reaction gif','cartoon sobbing reaction','crying on the floor funny gif','tiny violin sad reaction'],
- Pain:['cartoon ouch reaction gif','dramatic pain reaction meme','bonk reaction gif','funny shocked pain reaction']
-};
-const lastGif={};let currentGif='';
-const catIcons={Hug:'🫂',Care:'🧃',Thappor:'🖐️',Latthi:'🪵',Cry:'😭',Pain:'🩹'};
-Object.keys(gifSets).forEach(cat=>{const b=document.createElement('button');b.className='catbtn';b.innerHTML=`${catIcons[cat]} &nbsp;${cat}`;b.addEventListener('click',()=>showGif(cat));$('#categories').append(b)});
-const gifSearchTerms={
- Hug:['cute hug reaction gif','big hug meme gif','comfort hug cartoon gif','sending hugs reaction gif'],
- Care:['comforting reaction gif','take care meme gif','supportive you got this gif','cozy blanket reaction gif'],
- Thappor:['funny slap reaction gif','cartoon slap meme gif','dramatic slap reaction gif','anime slap comedy gif'],
- Latthi:['funny kick reaction gif','cartoon kick meme gif','flying kick comedy gif','kung fu kick reaction gif'],
- Cry:['dramatic crying meme gif','cartoon crying reaction gif','ugly crying funny gif','sobbing reaction meme gif'],
- Pain:['ouch reaction meme gif','cartoon pain reaction gif','bonk reaction meme gif','dramatic pain comedy gif']
-};
-const gifHistory={};
-function showGif(cat){
-  const terms=gifSearchTerms[cat]||[];
-  let choices=terms.filter(x=>x!==gifHistory[cat]);
-  if(!choices.length)choices=terms.slice();
-  const term=choices[Math.floor(Math.random()*choices.length)];
-  gifHistory[cat]=term;
-  const query=encodeURIComponent(term);
-  currentGif='https://tenor.com/search/'+query+'-gifs';
-  $('#gifStage').innerHTML=`<div class="gifembed"><iframe title="${cat} reaction GIF results" src="https://tenor.com/embed/search/${query}" loading="lazy" allowfullscreen></iframe><div class="gifembedfallback">GIF results not loading? <a href="${currentGif}" target="_blank" rel="noopener">Open ${cat} GIFs on Tenor</a></div></div>`;
-  $('#nextGif').disabled=false;$('#copyGif').disabled=false;
-  $('#categories').querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.textContent.includes(cat)));
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+
+let toastTimer;
+function toast(msg) {
+  $('toast').textContent = msg;
+  $('toast').classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('on'), 2000);
 }
-$('#nextGif').onclick=()=>{const active=$('#categories .selected');if(active)showGif(active.textContent.trim().split(/\s+/).pop())};$('#copyGif').onclick=()=>currentGif&&copyText(currentGif);
 
-const food=['Chocolate','Ice cream','Fuchka','Jhalmuri','Tea','Burger','Pizza','Mango','Chotpoti','French fries'];
-const activities=['Going out','Walk','Rickshaw ride','Staying quiet','No talking','Movie night','Window shopping','Random adda','Listening to music','Doing absolutely nothing'];
-function addChoices(items,root,name){items.forEach((item,i)=>{const id=name+i,wrap=document.createElement('div');wrap.className='choice';wrap.innerHTML=`<input type="checkbox" id="${id}" value="${item}"><label for="${id}"><span>${name==='f'?'✦':'➜'}</span>${item}</label>`;$(root).append(wrap)})}
-addChoices(food,'#foodChoices','f');addChoices(activities,'#activityChoices','a');
-function getOrder(){const f=[...$('#foodChoices').querySelectorAll('input:checked')].map(x=>x.value),a=[...$('#activityChoices').querySelectorAll('input:checked')].map(x=>x.value),note=$('#orderNote').value.trim();return `MAYER DOA CARE SERVICE LTD — ORDER REQUEST\n\nFood Cravings:\n${f.length?f.map(x=>'• '+x).join('\n'):'• Nothing selected'}\n\nActivities:\n${a.length?a.map(x=>'• '+x).join('\n'):'• Nothing selected'}\n\nSpecial instructions:\n${note||'None'}\n\nStatus: Please process my emotional support order.`}
-$('#copyOrder').onclick=()=>{const txt=getOrder();copyText(txt);$('#orderPreview').style.display='block';$('#orderPreview').textContent=txt};$('#clearOrder').onclick=()=>{$('#order').querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);$('#orderNote').value='';$('#orderPreview').style.display='none';toast('Order cleared. Customer has changed their mind.')};
+async function copy(text, msg) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const t = document.createElement('textarea');
+    t.value = text;
+    document.body.appendChild(t);
+    t.select();
+    const ok = document.execCommand('copy');
+    t.remove();
+    if (!ok) return toast('Copy failed. Please try again.');
+  }
+  toast(msg);
+}
 
-// Mini-game
-const arena=$('#arena');let score=0,misses=0,running=false,moveTimer=null,weapon='Lathi',targets=[];
-const weapons=[
- {name:'Lathi',emoji:'🪵',sound:'ধুম!'},
- {name:'Thappor',emoji:'🖐️',sound:'থাস!'},
- {name:'Ghushi',emoji:'👊',sound:'ধুশ!'},
- {name:'Latthi',emoji:'🦵',sound:'দিশুম!'},
- {name:'Belt',emoji:'〰️',sound:'শটাক! শটাক!'}
-];weapons.forEach((w,i)=>{const b=document.createElement('button');b.className='weapon'+(i===0?' selected':'');b.textContent=w.emoji+' '+w.name;b.onclick=()=>{weapon=w.name;$('#weaponName').textContent=w.name;$('#weapons').querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b))};$('#weapons').append(b)});
-const fallbackSvg='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#e9b77e" stroke="#503526" stroke-width="4"/><path d="M13 43Q15 5 50 8Q86 5 88 43Q72 24 50 27Q28 24 13 43" fill="#30202a"/><circle cx="35" cy="49" r="5"/><circle cx="65" cy="49" r="5"/><path d="M35 72Q50 84 65 72" fill="none" stroke="#6d2934" stroke-width="5" stroke-linecap="round"/></svg>`);
-function motiSource(){return new Promise(resolve=>{const im=new Image();im.onload=()=>resolve('moti.png');im.onerror=()=>{const jpg=new Image();jpg.onload=()=>resolve('moti.jpg');jpg.onerror=()=>resolve(fallbackSvg);jpg.src='moti.jpg'};im.src='moti.png'})}
-let faceSrc=fallbackSvg;motiSource().then(s=>faceSrc=s);
-function positionTarget(t){const maxX=Math.max(0,arena.clientWidth-78),maxY=Math.max(0,arena.clientHeight-80);t.style.left=Math.random()*maxX+'px';t.style.top=(28+Math.random()*Math.max(0,maxY-28))+'px'}
-function spawnTarget(){if(!running||targets.length>=12)return;const img=document.createElement('img');img.className='target';img.src=faceSrc;img.alt='Moti Miya target';img.draggable=false;positionTarget(img);img.addEventListener('click',e=>{if(!running)return;e.stopPropagation();score++;$('#score').textContent=score;const r=img.getBoundingClientRect(),ar=arena.getBoundingClientRect(),f=document.createElement('div');f.className='float';const chosen=weapons.find(w=>w.name===weapon)||weapons[0];f.innerHTML=`<span class="hitemoji">${chosen.emoji}</span><b>${chosen.sound}</b>`;f.style.left=(r.left-ar.left)+'px';f.style.top=(r.top-ar.top)+'px';arena.append(f);setTimeout(()=>f.remove(),720);img.remove();targets=targets.filter(x=>x!==img);spawnTarget();spawnTarget()});arena.append(img);targets.push(img)}
-function moveTargets(){targets.forEach(positionTarget)}
-function stopGame(){running=false;clearInterval(moveTimer)}
-function endGame(){stopGame();$('#finalScore').textContent='Final score: '+score+' · Misses: '+misses;$('#gameover').classList.add('show')}
-function startGame(){stopGame();targets.forEach(t=>t.remove());targets=[];score=0;misses=0;$('#score').textContent='0';$('#misses').textContent='0';$('#gameover').classList.remove('show');running=true;for(let i=0;i<3;i++)spawnTarget();moveTimer=setInterval(moveTargets,620)}
-$('#startGame').onclick=startGame;$('#restart').onclick=startGame;
-arena.addEventListener('click',e=>{if(!running||e.target!==arena)return;misses++;$('#misses').textContent=misses;if(misses>=2)endGame()});
+function addButton(parent, label, onClick) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = label;
+  b.onclick = () => onClick(b);
+  $(parent).appendChild(b);
+  return b;
+}
+
+/* Views (hash based, so the browser Back button works too) */
+function render() {
+  const id = ['mood', 'order', 'game'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  if (id !== 'game' && running) endGame('Game stopped. Start again when ready.');
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id));
+  scrollTo(0, 0);
+}
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
+addEventListener('hashchange', render);
+
+/* Banner */
+$('bank').onload = () => { $('bank').hidden = false; $('bankFallback').hidden = true; };
+$('bank').src = 'banknote.jpg';
+
+/* Mood GIFs */
+// Free key from developers.giphy.com. Paste it between the quotes to use GIPHY search.
+const GIPHY_KEY = 'g6CgzInjVxVGGGG3RGrngIEevqLB4Ihm';
+// label -> [reaction name, GIPHY search words]
+const moods = {
+  Hug: ['hug', 'cute hug'], Care: ['pat', 'head pat take care'], Thappor: ['slap', 'funny slap'],
+  Latthi: ['kick', 'funny kick'], Cry: ['cry', 'crying'], Pain: ['punch', 'in pain ouch']
+};
+const queues = {}, seen = {};
+let mood = null, gifUrl = '', request = 0;
+
+async function getJson(url) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 7000);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  } finally { clearTimeout(timer); }
+}
+
+// Try each source in turn until one returns GIF links
+async function findGifs(name) {
+  const [type, words] = moods[name];
+  const sources = [];
+  if (GIPHY_KEY) sources.push(async () => (await getJson('https://api.giphy.com/v1/gifs/search?api_key=' + GIPHY_KEY + '&limit=30&rating=g&q=' + encodeURIComponent(words))).data.map(g => g.images.downsized.url));
+  sources.push(
+    async () => [(await getJson('https://api.otakugifs.xyz/gif?reaction=' + (type === 'kick' ? 'smack' : type))).url],
+    async () => [(await getJson('https://api.waifu.pics/sfw/' + (type === 'punch' ? 'cry' : type))).url],
+    async () => (await getJson('https://nekos.best/api/v2/' + type + '?amount=20')).results.map(r => r.url)
+  );
+  for (const source of sources) {
+    try {
+      const urls = (await source()).filter(Boolean);
+      if (urls.length) return urls;
+    } catch (e) { /* try the next source */ }
+  }
+  throw new Error('No GIF source answered');
+}
+
+function gifFailed() {
+  gifUrl = '';
+  $('copyGif').disabled = true;
+  $('stage').textContent = 'GIF load hocche na. Internet check kore "Get another GIF" chapo.';
+  const a = document.createElement('a');
+  a.className = 'btn';
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.textContent = 'Open GIF search';
+  a.href = 'https://giphy.com/search/' + moods[mood][1].replace(/ /g, '-');
+  $('stage').appendChild(a);
+  $('another').disabled = false;
+}
+
+async function showGif(name) {
+  mood = name;
+  const mine = ++request;
+  gifUrl = '';
+  $('another').disabled = $('copyGif').disabled = true;
+  $('stage').textContent = name + ' GIF khujtesi...';
+  try {
+    const used = seen[name] || (seen[name] = new Set());
+    let queue = queues[name] || [];
+    if (!queue.length) {
+      const urls = await findGifs(name);
+      queue = urls.filter(u => !used.has(u));
+      if (!queue.length) { used.clear(); queue = urls; }
+      queues[name] = queue;
+    }
+    if (mine !== request) return;
+    const url = queue.splice(Math.floor(Math.random() * queue.length), 1)[0];
+    used.add(url);
+    const img = new Image();
+    img.alt = name + ' GIF';
+    img.onload = () => {
+      if (mine !== request) return;
+      gifUrl = url;
+      $('stage').replaceChildren(img);
+      $('copyGif').disabled = $('another').disabled = false;
+    };
+    img.onerror = () => { if (mine === request) gifFailed(); };
+    img.src = url;
+  } catch (e) {
+    if (mine === request) gifFailed();
+  }
+}
+Object.keys(moods).forEach(name => addButton('moods', name, b => {
+  [...$('moods').children].forEach(x => x.classList.toggle('sel', x === b));
+  showGif(name);
+}));
+$('another').onclick = () => showGif(mood);
+$('copyGif').onclick = () => copy(gifUrl, 'GIF link copied');
+
+/* Order */
+const menu = {
+  food: ['Tea', 'Coffee', 'Burger', 'Pizza', 'Fuchka', 'Chotpoti', 'Momo', 'Noodles', 'French Fries', 'Fried Chicken', 'Chocolate', 'Ice Cream'],
+  acts: ['Rickshaw Ride', 'Long Drive', 'Evening Walk', 'Movie Night', 'Shopping', 'Tong Adda', 'Gossip Session', 'Photo Session']
+};
+Object.entries(menu).forEach(([group, items]) => items.forEach(item => {
+  const b = addButton(group, item, x => x.setAttribute('aria-pressed', x.classList.toggle('sel')));
+  b.setAttribute('aria-pressed', 'false');
+}));
+$('copyOrder').onclick = () => {
+  const picked = id => [...$(id).querySelectorAll('.sel')].map(b => '- ' + b.textContent);
+  const food = picked('food'), acts = picked('acts'), note = $('extra').value.trim();
+  if (!food.length && !acts.length && !note) return toast('Select something or write a note first');
+  const parts = ['Mayer Doa Care Bitan: Order'];
+  if (food.length) parts.push('Food Cravings:\n' + food.join('\n'));
+  if (acts.length) parts.push('Activities:\n' + acts.join('\n'));
+  if (note) parts.push('Note:\n' + note);
+  copy(parts.join('\n\n'), 'Order text copied');
+};
+
+/* Game */
+const weapons = [
+  ['Lathi', '🪵', 'ধুম!'], ['Thappor', '🖐️', 'থাস!'], ['Ghushi', '👊', 'ধুশ!'],
+  ['Latthi', '🦵', 'দিশুম!'], ['Belt', '〰️', 'শটাক! শটাক!']
+];
+const MAX_FACES = 8, SIZE = 72, arena = $('arena');
+let weapon = weapons[0], faces = [], score = 0, misses = 0, running = false, frame = 0, last = 0;
+
+const svgFace = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fcd9a8"/><circle cx="34" cy="40" r="6"/><circle cx="66" cy="40" r="6"/><path d="M22 66q14-14 28 0 14-14 28 0-14 12-28 4-14 8-28-4z"/></svg>');
+let faceSrc = svgFace;
+(function tryFace(list) {
+  if (!list.length) return;
+  const img = new Image();
+  img.onload = () => { faceSrc = list[0]; faces.forEach(f => f.el.src = faceSrc); };
+  img.onerror = () => tryFace(list.slice(1));
+  img.src = list[0];
+})(['siam.png', 'siam.jpg', 'moti.png', 'moti.jpg']);
+
+weapons.forEach((w, i) => {
+  const b = addButton('weapons', w[0] + ' ' + w[1], x => {
+    weapon = w;
+    [...$('weapons').children].forEach(c => c.classList.toggle('sel', c === x));
+  });
+  if (!i) b.classList.add('sel');
+});
+
+function spawn() {
+  const el = document.createElement('img');
+  el.className = 'face';
+  el.src = faceSrc;
+  el.alt = 'Siam Miya';
+  el.draggable = false;
+  arena.appendChild(el);
+  const angle = Math.random() * Math.PI * 2;
+  const f = { el, x: Math.random() * (arena.clientWidth - SIZE), y: Math.random() * (arena.clientHeight - SIZE), dx: Math.cos(angle), dy: Math.sin(angle) };
+  el.style.transform = `translate(${f.x}px,${f.y}px)`;
+  faces.push(f);
+}
+
+function tick(now) {
+  if (!running) return;
+  const dt = Math.min((now - last) / 1000, .04);
+  last = now;
+  const w = arena.clientWidth - SIZE, h = arena.clientHeight - SIZE;
+  const speed = Math.min(150 + score * 7, 360) * Math.min(1, Math.max(.7, arena.clientWidth / 700));
+  for (const f of faces) {
+    f.x += f.dx * speed * dt;
+    f.y += f.dy * speed * dt;
+    if (f.x <= 0 || f.x >= w) { f.dx = f.x <= 0 ? Math.abs(f.dx) : -Math.abs(f.dx); f.x = Math.max(0, Math.min(w, f.x)); }
+    if (f.y <= 0 || f.y >= h) { f.dy = f.y <= 0 ? Math.abs(f.dy) : -Math.abs(f.dy); f.y = Math.max(0, Math.min(h, f.y)); }
+    f.el.style.transform = `translate(${f.x}px,${f.y}px)`;
+  }
+  frame = requestAnimationFrame(tick);
+}
+
+function clearArena() {
+  cancelAnimationFrame(frame);
+  arena.querySelectorAll('.face,.pop').forEach(e => e.remove());
+  faces = [];
+}
+
+function startGame() {
+  clearArena();
+  score = misses = 0;
+  $('score').textContent = $('misses').textContent = 0;
+  $('over').hidden = true;
+  running = true;
+  spawn();
+  last = performance.now();
+  frame = requestAnimationFrame(tick);
+}
+
+function endGame(message) {
+  running = false;
+  clearArena();
+  $('overText').textContent = message;
+  $('start').textContent = 'Restart';
+  $('over').hidden = false;
+}
+
+function popup(text, x, y) {
+  const p = document.createElement('div');
+  p.className = 'pop';
+  p.textContent = text;
+  arena.appendChild(p);
+  p.style.left = Math.max(0, Math.min(x - p.offsetWidth / 2, arena.clientWidth - p.offsetWidth)) + 'px';
+  p.style.top = Math.max(50, y - 20) + 'px';
+  setTimeout(() => p.remove(), 800);
+}
+
+arena.addEventListener('pointerdown', e => {
+  if (!running || e.button > 0) return;
+  e.preventDefault();
+  const box = arena.getBoundingClientRect();
+  const x = e.clientX - box.left - arena.clientLeft, y = e.clientY - box.top - arena.clientTop;
+  const i = faces.findIndex(f => f.el === e.target);
+  if (i >= 0) {
+    faces[i].el.remove();
+    faces.splice(i, 1);
+    $('score').textContent = ++score;
+    popup(`${weapon[1]} ${weapon[2]} +1`, x, y);
+    spawn();
+    if (faces.length < MAX_FACES) spawn();
+  } else {
+    $('misses').textContent = ++misses;
+    popup('Miss!', x, y);
+    if (misses >= 2) endGame('Game over. Final score: ' + score);
+  }
+});
+$('start').onclick = startGame;
+
+/* Cats running across now and then */
+function runCat() {
+  setTimeout(runCat, 6000 + Math.random() * 9000);
+  if (running || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cat = document.createElement('div');
+  const toRight = Math.random() < .5;
+  cat.className = 'cat';
+  cat.textContent = '🐈';
+  cat.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cat);
+  const flip = toRight ? ' scaleX(-1)' : '';
+  const ends = [-70, innerWidth + 10];
+  if (!toRight) ends.reverse();
+  const frames = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => ({ transform: `translate(${ends[0] + (ends[1] - ends[0]) * i / 8}px,${i % 2 ? -14 : 0}px)${flip}` }));
+  cat.animate(frames, { duration: 3200, easing: 'linear' }).onfinish = () => cat.remove();
+}
+setTimeout(runCat, 1500);
+
+render();
+})();
 </script>
 </body>
 </html>
