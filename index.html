@@ -36,7 +36,7 @@ button.primary,button.sel{background:var(--em)}
 textarea{width:100%;min-height:90px;padding:12px;font:500 1rem Inter,'Hind Siliguri',sans-serif;color:var(--ink);margin-bottom:18px}
 #hud{display:flex;justify-content:space-between;font-weight:900;margin:16px 0 10px}
 #arena{position:relative;height:min(62vh,480px);min-height:320px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;background:#fff radial-gradient(#fbcfe8 2px,transparent 2px) 0 0/22px 22px}
-.face{position:absolute;left:0;top:0;width:72px;height:72px;border-radius:50%;border:var(--line);object-fit:cover;background:var(--mint);-webkit-user-drag:none}
+.face{position:absolute;left:0;top:0;width:58px;height:58px;border-radius:50%;border:var(--line);object-fit:cover;background:var(--mint);-webkit-user-drag:none}
 .pop{position:absolute;pointer-events:none;font:700 1.3rem 'Hind Siliguri',sans-serif;white-space:nowrap;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:2px 10px;z-index:2;animation:pop .8s forwards}
 @keyframes pop{to{transform:translateY(-55px);opacity:0}}
 #over{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fff1f7ee;text-align:center;cursor:default}
@@ -266,7 +266,7 @@ const weapons = [
   ['Lathi', '🪵', 'ধুম!'], ['Thappor', '🖐️', 'থাস!'], ['Ghushi', '👊', 'ধুশ!'],
   ['Latthi', '🦵', 'দিশুম!'], ['Belt', '〰️', 'শটাক! শটাক!']
 ];
-const MAX_FACES = 8, SIZE = 72, arena = $('arena');
+const MAX_FACES = 12, SIZE = 58, arena = $('arena');
 let weapon = weapons[0], faces = [], score = 0, misses = 0, running = false, frame = 0, last = 0;
 
 const svgFace = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fcd9a8"/><circle cx="34" cy="40" r="6"/><circle cx="66" cy="40" r="6"/><path d="M22 66q14-14 28 0 14-14 28 0-14 12-28 4-14 8-28-4z"/></svg>');
@@ -277,7 +277,7 @@ let faceSrc = svgFace;
   img.onload = () => { faceSrc = list[0]; faces.forEach(f => f.el.src = faceSrc); };
   img.onerror = () => tryFace(list.slice(1));
   img.src = list[0];
-})(['siam.png', 'siam.jpg', 'moti.png', 'moti.jpg']);
+})(['moti.png', 'moti.jpg']);
 
 weapons.forEach((w, i) => {
   const b = addButton('weapons', w[0] + ' ' + w[1], x => {
@@ -305,8 +305,13 @@ function tick(now) {
   const dt = Math.min((now - last) / 1000, .04);
   last = now;
   const w = arena.clientWidth - SIZE, h = arena.clientHeight - SIZE;
-  const speed = Math.min(150 + score * 7, 360) * Math.min(1, Math.max(.7, arena.clientWidth / 700));
+  const speed = Math.min(240 + score * 12, 560) * Math.min(1, Math.max(.7, arena.clientWidth / 700));
   for (const f of faces) {
+    if (Math.random() < dt * 1.2) { // sudden turn, about once a second
+      const turn = Math.random() * Math.PI * 2;
+      f.dx = Math.cos(turn);
+      f.dy = Math.sin(turn);
+    }
     f.x += f.dx * speed * dt;
     f.y += f.dy * speed * dt;
     if (f.x <= 0 || f.x >= w) { f.dx = f.x <= 0 ? Math.abs(f.dx) : -Math.abs(f.dx); f.x = Math.max(0, Math.min(w, f.x)); }
@@ -328,6 +333,7 @@ function startGame() {
   $('score').textContent = $('misses').textContent = 0;
   $('over').hidden = true;
   running = true;
+  spawn();
   spawn();
   last = performance.now();
   frame = requestAnimationFrame(tick);
